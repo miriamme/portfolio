@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>조기제 | Senior Full Stack Developer</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 78px;
+                --blue: #82b4ff;
+                --border: #242b36;
+                color-scheme: dark;
+            }
+            body {
+                margin: 0;
+                background: #070a10;
+                color: #f6f8ff;
+                font:
+                    16px/1.7 Arial,
+                    'Malgun Gothic',
+                    sans-serif;
+                word-break: keep-all;
+            }
+            a,
+            button {
+                color: inherit;
+                text-decoration: none;
+                font: inherit;
+                cursor: pointer;
+            }
+            button {
+                background: none;
+                border: 0;
+                padding: 0;
+            }
+            button,
+            a,
+            summary {
+                transition: 0.2s;
+            }
+            button:hover,
+            a:hover,
+            summary:hover {
+                color: var(--blue);
+            }
+            .wrap {
+                width: 84%;
+                max-width: 1320px;
+                margin: auto;
+            }
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background: #060910ec;
+                backdrop-filter: blur(18px);
+                border-bottom: 1px solid #ffffff15;
+            }
+            header .wrap,
+            nav,
+            .brand,
+            .action,
+            .row,
+            footer,
+            .buttons {
+                display: flex;
+                align-items: center;
+            }
+            header .wrap,
+            .row,
+            footer {
+                justify-content: space-between;
+            }
+            header .wrap {
+                height: 78px;
+            }
+            .brand {
+                font-size: 21px;
+                font-weight: 700;
+                letter-spacing: -0.9px;
+                gap: 12px;
+            }
+            .brand svg {
+                width: 38px;
+            }
+            nav {
+                gap: 38px;
+                font-size: 14px;
+                color: #aeb6c4;
+            }
+            nav a.active {
+                color: white;
+                box-shadow: 0 2px var(--blue);
+                line-height: 42px;
+            }
+            .action {
+                border: 1px solid #ffffff45;
+                border-radius: 8px;
+                padding: 9px 18px;
+                font-size: 14px;
+                gap: 10px;
+                font-weight: 600;
+            }
+            .action:hover {
+                border-color: var(--blue);
+            }
+            svg {
+                width: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            #profile {
+                isolation: isolate;
+                overflow: hidden;
+                position: relative;
+                background: radial-gradient(ellipse at 80% 52%, #102956 0, #081426 32%, transparent 67%), #05080e;
+                border-bottom: 1px solid var(--border);
+            }
+            canvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -2;
+                animation: float 14s ease-in-out infinite alternate;
+                transform-origin: right center;
+            }
+            @keyframes float {
+                to {
+                    transform: translateY(-2%) scale(1.04);
+                }
+            }
+            #profile:before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background:
+                    linear-gradient(90deg, #05080ef7, #05080eed 32%, #05080ebb 43%, transparent 60%),
+                    linear-gradient(transparent 69%, #060a11 100%);
+                z-index: -1;
+            }
+            .hero {
+                padding: clamp(90px, 8vw, 137px) 0 clamp(110px, 9vw, 155px);
+                position: relative;
+            }
+            .eyebrow {
+                font:
+                    600 13px/1.4 'Courier New',
+                    monospace;
+                letter-spacing: 2px;
+                color: var(--blue);
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            .eyebrow:before {
+                content: '';
+                height: 1px;
+                width: 38px;
+                background: currentColor;
+            }
+            h1,
+            h2,
+            h3,
+            p {
+                margin: 0;
+            }
+            h1 {
+                font-size: clamp(80px, 8.65vw, 146px);
+                line-height: 0.95;
+                letter-spacing: -0.075em;
+                margin: 29px 0 30px -0.05em;
+            }
+            em {
+                font-style: normal;
+                color: #70a7ff;
+            }
+            .hero p {
+                color: #bcc5d3;
+                line-height: 1.8;
+                font-size: clamp(16px, 1.27vw, 20px);
+                letter-spacing: -0.04em;
+            }
+            .hero strong {
+                color: #fff;
+            }
+            .buttons {
+                gap: 14px;
+                margin-top: 38px;
+            }
+            .buttons .action {
+                padding: 13px 24px;
+                font-size: 15px;
+            }
+            .primary {
+                background: #f4f7ff;
+                color: #090f1a;
+            }
+            .primary:hover {
+                background: #a5c9ff;
+                color: #060b16;
+            }
+            .motion {
+                position: absolute;
+                bottom: 34px;
+                right: 0;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                border: 1px solid #ffffff42;
+                display: grid;
+                place-items: center;
+            }
+            .motion svg {
+                width: 16px;
+            }
+            .block {
+                padding: 84px 0 100px;
+                border-bottom: 1px solid var(--border);
+            }
+            h2 {
+                font-size: clamp(40px, 4.1vw, 68px);
+                letter-spacing: -0.06em;
+                line-height: 1.1;
+            }
+            .row {
+                margin-bottom: 45px;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .filters {
+                display: flex;
+                gap: 22px;
+                color: #969faf;
+                font-size: 14px;
+            }
+            .filters button {
+                padding: 8px 0;
+                border-bottom: 2px solid transparent;
+            }
+            .filters [aria-pressed='true'] {
+                color: var(--blue);
+                border-color: currentColor;
+            }
+            details,
+            .entry {
+                border-top: 1px solid var(--border);
+            }
+            summary,
+            .entry {
+                display: grid;
+                align-items: center;
+                gap: 22px;
+                padding: 30px 0;
+                grid-template-columns: 19% 1fr 32% 32px;
+                cursor: pointer;
+            }
+            summary::-webkit-details-marker {
+                display: none;
+            }
+            small,
+            time {
+                color: var(--blue);
+                font: 14px/1.6 monospace;
+            }
+            summary b {
+                font-size: clamp(21px, 2vw, 32px);
+                letter-spacing: -0.045em;
+            }
+            summary span,
+            .entry span,
+            footer {
+                color: #a8b1c1;
+            }
+            summary span {
+                font-size: 15px;
+            }
+            summary i {
+                width: 22px;
+                height: 22px;
+                position: relative;
+                justify-self: end;
+            }
+            summary i:after,
+            summary i:before {
+                content: '';
+                position: absolute;
+                top: 10px;
+                width: 100%;
+                height: 2px;
+                background: currentColor;
+            }
+            summary i:after {
+                transform: rotate(90deg);
+            }
+            details[open] i:after {
+                display: none;
+            }
+            details[open] b {
+                color: var(--blue);
+            }
+            article {
+                margin-left: calc(19% + 22px);
+                max-width: 720px;
+                padding: 0 0 38px;
+                color: #c4ccda;
+            }
+            article p + p {
+                margin-top: 14px;
+            }
+            article div {
+                margin-top: 20px;
+                color: var(--blue);
+                font-size: 14px;
+            }
+            .entry {
+                grid-template-columns: 24% 30% 1fr;
+                cursor: auto;
+                padding: 22px 0;
+            }
+            .entry b {
+                font-size: 20px;
+                letter-spacing: -0.03em;
+            }
+            h2:not(.row h2) {
+                margin-bottom: 44px;
+            }
+            #stack .entry {
+                grid-template-columns: 24% 1fr;
+            }
+            footer {
+                padding: 48px 0;
+                gap: 24px;
+                flex-wrap: wrap;
+                font-size: 14px;
+            }
+            .menu {
+                display: none;
+            }
+            @media (max-width: 900px) {
+                .wrap {
+                    width: 88%;
+                }
+                nav {
+                    gap: 18px;
+                }
+                .entry {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .entry span {
+                    grid-column: 1/-1;
+                }
+                summary {
+                    grid-template-columns: 1fr 24px;
+                    gap: 7px;
+                }
+                summary i {
+                    grid-area: 2/2;
+                }
+                summary span {
+                    grid-column: 1/-1;
+                }
+                article {
+                    margin: 0;
+                }
+                canvas {
+                    width: 120%;
+                    left: -10%;
+                }
+            }
+            @media (max-width: 720px) {
+                header .wrap {
+                    height: 66px;
+                }
+                .menu {
+                    display: block;
+                    margin-left: 18px;
+                }
+                .menu svg {
+                    display: block;
+                    width: 24px;
+                }
+                header .action {
+                    margin-left: auto;
+                    padding: 6px 11px;
+                    font-size: 13px;
+                }
+                .brand {
+                    font-size: 18px;
+                    gap: 7px;
+                }
+                .brand svg {
+                    width: 31px;
+                }
+                nav {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: #080e18;
+                    padding: 18px 6%;
+                    flex-direction: column;
+                    align-items: start;
+                    gap: 6px;
+                }
+                nav.show {
+                    display: flex;
+                }
+                .hero {
+                    padding: 67px 0 260px;
+                }
+                .eyebrow {
+                    font-size: 12px;
+                }
+                h1 {
+                    font-size: 15.9vw;
+                    margin: 23px 0;
+                }
+                .hero p {
+                    max-width: 410px;
+                }
+                .hero br:not(h1 br) {
+                    display: none;
+                }
+                canvas {
+                    width: 170%;
+                    left: -65%;
+                    height: 52%;
+                    top: auto;
+                    bottom: -2%;
+                }
+                #profile:before {
+                    background: linear-gradient(#05080e 22%, #05080eeb 46%, transparent 73%, #060a11 100%);
+                }
+                .buttons {
+                    gap: 9px;
+                    margin-top: 26px;
+                }
+                .buttons .action {
+                    padding: 11px 16px;
+                    font-size: 14px;
+                }
+                .motion {
+                    bottom: 18px;
+                }
+                .block {
+                    padding: 56px 0;
+                }
+                .row {
+                    margin-bottom: 24px;
+                }
+                .entry,
+                #stack .entry {
+                    grid-template-columns: 1fr;
+                    gap: 5px;
+                }
+                .filters {
+                    gap: 16px;
+                }
+                .entry span {
+                    font-size: 16px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                canvas {
+                    animation-play-state: paused;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="wrap">
+                <a class="brand" href="#profile"
+                    ><svg viewBox="0 0 42 36" style="stroke: none; fill: currentColor">
+                        <path d="M7 2h8l-3 14L27 2h10L20 18l11 16H21L11 20 8 34H0Z" />
+                        <path fill="#78acff" d="M34 2h8L31 12h-8z" /></svg
+                    >Kije Cho</a
+                >
+                <nav>
+                    <a href="#profile">Profile</a><a href="#projects">Projects</a><a href="#experience">Experience</a
+                    ><a href="#stack">Tech Stack</a>
+                </nav>
+                <a class="action" href="Kije-Cho-Resume.pdf" download
+                    ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Resume</a
+                ><button class="menu" aria-label="메뉴" aria-expanded="false">
+                    <svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20" /></svg>
+                </button>
+            </div>
+        </header>
+        <main>
+            <section id="profile">
+                <canvas aria-hidden="true"></canvas>
+                <div class="wrap hero">
+                    <div class="eyebrow">21+ YEARS OF EXPERIENCE</div>
+                    <h1>Full Stack<br />Developer<em>.</em></h1>
+                    <p>
+                        플랫폼개발팀을 이끄는 Backend 개발자 <strong>조기제</strong>입니다.<br />
+                        게임 플랫폼부터 기업 업무 시스템, AI 서비스까지 설계하고 개발합니다.
+                    </p>
+                    <div class="buttons">
+                        <a class="action primary" href="#projects">프로젝트 보기</a
+                        ><a class="action" href="mailto:miriamme@naver.com"
+                            ><svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="3" />
+                                <path d="m3 6 9 7 9-7" /></svg
+                            >Contact</a
+                        >
+                    </div>
+                    <button class="motion" aria-label="배경 일시정지"></button>
+                </div>
+            </section>
+            <div class="wrap">
+                <section class="block" id="projects">
+                    <div class="row">
+                        <h2>Selected Projects<em>.</em></h2>
+                        <div class="filters"></div>
+                    </div>
+                    <div id="list"></div>
+                </section>
+                <section class="block" id="experience">
+                    <h2>Experience<em>.</em></h2>
+                </section>
+                <section class="block" id="stack">
+                    <h2>Tech Stack<em>.</em></h2>
+                </section>
+            </div>
+        </main>
+        <footer class="wrap">
+            <span>© Kije Cho</span><a href="mailto:miriamme@naver.com">miriamme@naver.com</a
+            ><a href="#profile">Back to top</a>
+        </footer>
+        <script src="terrain.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
